@@ -71,18 +71,36 @@ heroku ps:scale worker=1 --app suuntaava-projekti-arash
 | Heroku-prosessi kaatui | Lisättiin oikea `Procfile`, käytettiin `worker`-tyyppiä |
 
 
+🟢 6. CICD.bat
 
-🟢 6. Lopputulos ja opit
+⚙️ cicd.bat: Projektin lopuksi testattiin `cicd.bat`-komentosarjaa, jonka tarkoituksena on automatisoida sovelluksen julkaisu Herokuun. Skripti sisältää vaiheet tiedostojen lisäämisestä Git-versiohallintaan, commitin tekemisestä Herokuun julkaisuun, dynojen skaalaamiseen sekä Heroku-lokien tarkasteluun.
+
+Kehitin skriptistä myös laajennetun version, joka:
+- tarkistaa onko muutoksia ennen commitia
+- suorittaa automaattisen päivityksen Herokuun
+- tallentaa Herokun lokit tiedostoon `heroku_logs.txt`
+
+Skripti nopeuttaa ja helpottaa toistuvaa julkaisuprosessia, ja auttaa samalla seuraamaan mahdollisia virheitä ilman manuaalisia vaiheita.
+
+git add .
+git commit -m "new commit"
+git push heroku master
+heroku scale worker=1 web=0
+heroku logs
+
+
+🟢 7. Lopputulos ja opit
 
 - MQTT-yhteys toimii ja viestit saadaan Node-sovellukseen
 - Data tallentuu onnistuneesti MongoDB Atlas -tietokantaan
 - Sovellus toimii Herokun taustapalvelimella ilman manuaalista käynnistystä
 
-**Opin:**
+Opin:
 - Kuinka MQTT toimii Node.js:ssä
 - Miten MongoDB yhdistetään pilveen
 - Herokun deploy-prosessi ja `Procfile`n merkitys
 - Miten virheilmoituksia tulkitaan ja ratkaistaan käytännössä
+- Kokeilin cicd.bat
 
 
 🟩 Päivitetty: 16.4.2025  
